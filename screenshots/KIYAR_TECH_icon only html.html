@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KIYAR TECH Logo Animation</title>
+<style>
+html,body{margin:0;height:100%;background:#fff;overflow:hidden}
+svg{width:100%;height:100%;display:block;cursor:pointer}
+.tr{fill:none;stroke:#2F3A47;stroke-width:3;opacity:.15;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.5s .9s ease-out forwards}
+.dot{fill:#FF6A13;opacity:0;animation:fade .3s 2.2s forwards}
+.fb{transform-box:fill-box;transform-origin:center}
+#seed{animation:pop .5s .1s cubic-bezier(.3,1.9,.5,1) both,fade .2s 1.1s reverse forwards}
+#sq{animation:pop .65s .8s cubic-bezier(.7,0,.3,1) both}
+#stem{animation:grow .55s 1.35s cubic-bezier(.3,1.8,.5,1) both}
+.arm{fill:none;stroke:#fff;stroke-width:14;stroke-linecap:round;stroke-dasharray:1 2;stroke-dashoffset:1.01;animation:draw .4s 1.75s ease-out forwards}
+.arm+.arm{animation-delay:1.9s}
+#node{animation:fly .5s 2.2s cubic-bezier(.6,0,.3,1) both}
+.ring{fill:none;stroke:#FF6A13;stroke-width:2;opacity:0;animation:ring .9s 2.65s ease-out}
+text{font:800 134px KT,sans-serif;letter-spacing:.02em}
+.a{fill:#2F3A47}.b{fill:#5A6675}
+#word{clip-path:inset(0 100% 0 0);animation:wipe .9s 3.4s cubic-bezier(.7,0,.3,1) forwards}
+#line{stroke:#FF6A13;stroke-width:7;stroke-linecap:round;stroke-dasharray:1 2;stroke-dashoffset:1.01;animation:draw .7s 4.3s ease-in-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{transform:scale(0)}}
+@keyframes grow{from{transform:scaleY(0)}}
+@keyframes fly{from{transform:translate(110px,-110px);opacity:0}20%{opacity:1}}
+@keyframes ring{from{r:10px;opacity:1}to{r:70px;opacity:0}}
+@keyframes wipe{to{clip-path:inset(-20% -5% -20% 0)}}
+</style></head><body>
+<svg viewBox="0 0 1920 1080" role="img" aria-label="KIYAR TECH animated logo">
+<path class="tr" pathLength="1" d="M0 190H300L400 290H520"/><circle class="dot" cx="520" cy="290" r="7"/><path class="tr" pathLength="1" d="M1920 250H1650L1560 340H1430"/><circle class="dot" cx="1430" cy="340" r="7"/><path class="tr" pathLength="1" d="M0 860H360L450 770H600"/><circle class="dot" cx="600" cy="770" r="7"/><path class="tr" pathLength="1" d="M1920 900H1580L1500 820H1330"/><circle class="dot" cx="1330" cy="820" r="7"/><path class="tr" pathLength="1" d="M760 0V130L840 210V300"/><circle class="dot" cx="840" cy="300" r="7"/><path class="tr" pathLength="1" d="M1180 1080V950L1100 870V780"/><circle class="dot" cx="1100" cy="780" r="7"/>
+<g id="mark"><g transform="translate(798 378) scale(2.7)">
+<rect id="sq" class="fb" width="120" height="120" rx="28" fill="#2F3A47"/>
+<rect id="stem" class="fb" x="30" y="26" width="14" height="68" rx="7" fill="#fff"/>
+<path class="arm" pathLength="1" d="M50 62L78 34"/><path class="arm" pathLength="1" d="M50 58L84 92"/>
+<circle class="ring" cx="90" cy="28" r="10"/>
+<circle id="node" cx="90" cy="28" r="10" fill="#FF6A13"/>
+</g></g>
+<circle id="seed" class="fb" cx="960" cy="540" r="26" fill="#FF6A13"/>
+<g id="word"><text id="t" x="0" y="588"><tspan class="a">K</tspan><tspan class="a">I</tspan><tspan class="a">Y</tspan><tspan class="a">A</tspan><tspan class="a">R</tspan><tspan class="b"> </tspan><tspan class="b">T</tspan><tspan class="b">E</tspan><tspan class="b">C</tspan><tspan class="b">H</tspan></text></g>
+<line id="line" pathLength="1" y1="622" y2="622"/>
+</svg>
+<script>
+const svg=document.querySelector('svg'),original=svg.innerHTML;
+svg.onclick=()=>{svg.innerHTML=original;};
+</script>
+</body></html>

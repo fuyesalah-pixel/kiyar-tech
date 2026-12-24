@@ -1,0 +1,23 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2F3A47"/>
+      <stop offset="100%" stop-color="#1E2731"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="980" cy="160" r="220" fill="#FF6A13" fill-opacity="0.18"/>
+  <circle cx="980" cy="160" r="120" fill="#FF6A13" fill-opacity="0.10"/>
+  <g transform="translate(96 170)">
+    <rect x="0" y="0" width="120" height="120" rx="28" fill="#3A4655"/>
+    <rect x="30" y="26" width="14" height="68" rx="7" fill="#FFFFFF"/>
+    <path d="M50 62 L78 34" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round" fill="none"/>
+    <path d="M50 58 L84 92" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round" fill="none"/>
+    <circle cx="90" cy="28" r="10" fill="#FF6A13"/>
+  </g>
+  <text x="250" y="235" font-family="Montserrat, Arial, sans-serif" font-size="64" font-weight="800" fill="#FFFFFF">KIYAR <tspan fill="#FF6A13">TECH</tspan></text>
+  <text x="96" y="360" font-family="Montserrat, Arial, sans-serif" font-size="52" font-weight="700" fill="#FFFFFF">Building digital products</text>
+  <text x="96" y="424" font-family="Montserrat, Arial, sans-serif" font-size="52" font-weight="700" fill="#FF8A4A">that matter.</text>
+  <text x="96" y="500" font-family="Montserrat, Arial, sans-serif" font-size="24" font-weight="500" fill="#C9D2DB">Web Platforms  •  Mobile Apps  •  E-Commerce  •  Custom Systems</text>
+  <text x="96" y="560" font-family="Montserrat, Arial, sans-serif" font-size="20" fill="#9AA7B4">Addis Ababa, Ethiopia  •  kiyartech.com</text>
+</svg>
