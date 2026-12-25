@@ -1,0 +1,29 @@
+name: kiyar-tech
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: kiyar-tech:latest
+    container_name: kiyar-tech-web
+    restart: unless-stopped
+    networks:
+      - yene-internal
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=yene-internal"
+      - "traefik.http.routers.kiyar-web.rule=Host(`kiyar.store`) || Host(`www.kiyar.store`)"
+      - "traefik.http.routers.kiyar-web.entrypoints=websecure"
+      - "traefik.http.routers.kiyar-web.tls=true"
+      - "traefik.http.routers.kiyar-web.tls.certresolver=tls-letsencrypt"
+      - "traefik.http.services.kiyar-web.loadbalancer.server.port=80"
+      - "traefik.http.middlewares.kiyar-www.redirectregex.regex=^https://www\\.kiyar\\.store/(.*)"
+      - "traefik.http.middlewares.kiyar-www.redirectregex.replacement=https://kiyar.store/$${1}"
+      - "traefik.http.middlewares.kiyar-www.redirectregex.permanent=true"
+      - "traefik.http.routers.kiyar-web.middlewares=kiyar-www@docker"
+
+networks:
+  yene-internal:
+    external: true
+    name: yene-internal
