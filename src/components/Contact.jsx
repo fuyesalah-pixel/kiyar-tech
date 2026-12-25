@@ -12,7 +12,7 @@ const SERVICES = [
 const WHATSAPP_NUMBER = '251920349528' // international format, no +
 const TELEGRAM_URL = 'https://t.me/kiyartech' // update if different
 const EMAIL = 'fuadnesredinhiyar@gmail.com'
-const CONTACT_API = import.meta.env.VITE_CONTACT_API || ''
+const CONTACT_API = import.meta.env.VITE_CONTACT_API ?? '/api/contact'
 
 export default function Contact() {
   const [form, setForm] = useState({

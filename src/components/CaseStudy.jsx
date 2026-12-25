@@ -1,7 +1,20 @@
-﻿import { projects } from '../data/projects'
+﻿import { useEffect, useState } from 'react'
+import { projects as defaultProjects } from '../data/projects'
+import { api } from '../lib/api'
+
+function normalize(p) { return { ...p, caseStudy: p.caseStudy || p.case_study || {} } }
 
 export default function CaseStudy({ projectId }) {
-  const project = projects.find((p) => p.id === projectId)
+  const fallback = defaultProjects.map(normalize).find((p) => p.id === projectId) || null
+  const [project, setProject] = useState(fallback)
+
+  useEffect(() => {
+    let alive = true
+    api.getProject(projectId).then((d) => {
+      if (alive && d.project) setProject(normalize(d.project))
+    }).catch(() => {})
+    return () => { alive = false }
+  }, [projectId])
 
   if (!project) {
     return (
@@ -10,7 +23,7 @@ export default function CaseStudy({ projectId }) {
           <p className="section-label"><span>Case study</span></p>
           <h1 className="section-title">Project not found</h1>
           <p className="section-lead" style={{ marginTop: 16, marginBottom: 24 }}>
-            The case study you’re looking for doesn’t exist.
+            The case study you&apos;re looking for doesn&apos;t exist.
           </p>
           <a className="btn btn--primary" href="#work"><span>Back to our work</span></a>
         </div>
@@ -18,7 +31,7 @@ export default function CaseStudy({ projectId }) {
     )
   }
 
-  const cs = project.caseStudy
+  const cs = project.caseStudy || {}
 
   return (
     <article className="case">
@@ -35,7 +48,7 @@ export default function CaseStudy({ projectId }) {
             <div className="case__title-row">
               {project.logo && <img className="case__logo" src={project.logo} alt={`${project.name} logo`} />}
               <div>
-                <p className="case__kicker">{project.category} · {project.industry}</p>
+                <p className="case__kicker">{project.category} • {project.industry}</p>
                 <h1 className="case__title">{project.name}</h1>
               </div>
             </div>
@@ -75,9 +88,9 @@ export default function CaseStudy({ projectId }) {
           <div className="case__grid case__grid--bottom">
             <div className="case__panel">
               <p className="case__block-label">Key features</p>
-              <h3 className="case__panel-title">What’s inside</h3>
+              <h3 className="case__panel-title">What&apos;s inside</h3>
               <ul className="case__list">
-                {cs.features.map((f) => (
+                {(cs.features || []).map((f) => (
                   <li key={f}>
                     <span className="case__list-dot" aria-hidden="true" />
                     <span>{f}</span>
@@ -86,10 +99,10 @@ export default function CaseStudy({ projectId }) {
               </ul>
             </div>
             <div className="case__panel case__panel--accent">
-              <p className="case__block-label">Results & impact</p>
+              <p className="case__block-label">Results &amp; impact</p>
               <h3 className="case__panel-title">What it delivered</h3>
               <ul className="case__list">
-                {cs.results.map((r) => (
+                {(cs.results || []).map((r) => (
                   <li key={r}>
                     <span className="case__list-dot" aria-hidden="true" />
                     <span>{r}</span>
