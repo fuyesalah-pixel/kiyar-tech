@@ -85,6 +85,30 @@
             </div>
           </div>
         </div>
+
+        <div className="about__founder reveal">
+          <div className="about__founder-main">
+            <p className="about__founder-label">Leadership</p>
+            <h3 className="about__founder-name">Fuad Nesredin</h3>
+            <p className="about__founder-role">Founder, Kiyar Tech</p>
+            <p className="about__founder-bio">
+              Fuad leads Kiyar Tech with a focus on building useful, well-crafted digital products for real businesses.
+              He combines product thinking, design, and engineering to turn ideas into platforms people can trust.
+            </p>
+          </div>
+          <div className="about__founder-aside">
+            <a className="about__founder-link" href="https://www.linkedin.com/in/fuad-nesredin-14b08a41b/" target="_blank" rel="noopener noreferrer" aria-label="Fuad Nesredin on LinkedIn">
+              <span className="about__founder-link-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.64-1.85 3.37-1.85 3.61 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM3.56 20.45h3.56V9H3.56v11.45Z"/></svg>
+              </span>
+              <span className="about__founder-link-text">
+                <strong>Connect on LinkedIn</strong>
+                <small>Fuad Nesredin</small>
+              </span>
+              <svg className="about__founder-link-arrow" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 13L13 1M13 1H3M13 1V11" stroke="currentColor" strokeWidth="1.5"/></svg>
+            </a>
+          </div>
+        </div>
       </div>
     </section>
   )

@@ -2053,3 +2053,80 @@
 }
 
 
+/* Founder / leadership */
+.about__founder{
+  margin-top: 28px;
+  padding: 28px;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 20px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+.about__founder-main{ max-width: 720px; }
+.about__founder-label{
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent, #3DD6C3);
+  margin: 0 0 10px;
+}
+.about__founder-name{
+  margin: 0;
+  font-size: clamp(28px, 4vw, 40px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: #F4F7FA;
+}
+.about__founder-role{
+  margin: 8px 0 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: rgba(244,247,250,0.72);
+}
+.about__founder-bio{
+  margin: 16px 0 0;
+  font-size: 15px;
+  line-height: 1.8;
+  color: rgba(244,247,250,0.72);
+  max-width: 680px;
+}
+.about__founder-aside{ flex: 0 0 auto; }
+.about__founder-link{
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.10);
+  background: rgba(255,255,255,0.03);
+  color: #F4F7FA;
+  text-decoration: none;
+  transition: transform .2s ease, border-color .2s ease, background .2s ease;
+  min-width: 240px;
+}
+.about__founder-link:hover{
+  transform: translateY(-2px);
+  border-color: rgba(61,214,195,0.45);
+  background: rgba(61,214,195,0.06);
+}
+.about__founder-link-icon{
+  width: 42px; height: 42px;
+  border-radius: 10px;
+  display: grid; place-items: center;
+  background: rgba(61,214,195,0.12);
+  color: var(--accent, #3DD6C3);
+  flex: 0 0 auto;
+}
+.about__founder-link-text{ display:flex; flex-direction:column; gap:2px; }
+.about__founder-link-text strong{ font-size: 14px; font-weight: 700; color:#F4F7FA; }
+.about__founder-link-text small{ font-size: 12px; color: rgba(244,247,250,0.62); }
+.about__founder-link-arrow{ margin-left: auto; opacity: .7; }
+@media (max-width: 700px){
+  .about__founder{ padding: 22px; }
+  .about__founder-link{ width: 100%; }
+}
