@@ -1305,7 +1305,7 @@ function renderInsightsListPage({ articles, total, page, limit, category, q }) {
   const cards = rest.map(a => articleCard(a, false, arrowIcon)).join('');
   const featuredHtml = featured ? articleCard(featured, true, arrowIcon) : '';
 
-  return `${siteHead({ title: `${title} | Kiyar Tech`, description, canonical, noindex, jsonLd })}
+  return `${siteHead({ title, description, canonical, noindex, jsonLd })}
 <body>
 ${siteNav()}
 <section class="news-hero"><div class="container">

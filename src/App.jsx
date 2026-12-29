@@ -30,7 +30,7 @@ function getInitialPath(initialPath) {
   return window.location.pathname || '/'
 }
 
-export default function App({ initialPath = '/' }) {
+export default function App({ initialPath }) {
   const [path, setPath] = useState(() => getInitialPath(initialPath))
   const route = getRoute(path)
 
