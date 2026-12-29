@@ -1,4 +1,4 @@
-﻿export const posts = [
+export const posts = [
   {
     id: 'travel-platform-case-study',
     tag: 'Case Study',

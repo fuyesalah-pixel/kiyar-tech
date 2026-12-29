@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { projects as defaultProjects } from '../data/projects'
 import { api } from '../lib/api'
 
@@ -39,7 +39,7 @@ export default function Projects() {
         <div className="projects__grid">
           {items.map((p) => (
             <article className="project-card reveal" key={p.id}>
-              <a className={`project-card__media ${p.id === 'togt-travel-app' ? 'project-card__media--app' : ''}`} href={`#work/${p.id}`} aria-label={`Open ${p.name} case study`}>
+              <a className={`project-card__media ${p.id === 'togt-travel-app' ? 'project-card__media--app' : ''}`} href={`/work/${p.id}`} aria-label={`Open ${p.name} case study`}>
                 <img
                   className={`project-card__img ${p.id === 'togt-travel-app' ? 'project-card__img--app' : ''}`}
                   src={p.image}
@@ -63,7 +63,7 @@ export default function Projects() {
                 <h3 className="project-card__title">{p.name}</h3>
                 <p className="project-card__desc">{p.description}</p>
                 <div className="project-card__actions">
-                  <a className="project-card__link" href={`#work/${p.id}`}>
+                  <a className="project-card__link" href={`/work/${p.id}`}>
                     <span>View case study</span>
                     <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 13L13 1M13 1H3M13 1V11" stroke="currentColor" strokeWidth="1.5"/></svg>
                   </a>

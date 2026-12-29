@@ -1,4 +1,4 @@
-﻿export default function About() {
+export default function About() {
   return (
     <section className="section about" id="about">
       <div className="container">

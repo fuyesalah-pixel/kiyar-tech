@@ -1,4 +1,4 @@
-﻿import { BrandMark } from './BrandMark'
+import { BrandMark } from './BrandMark'
 
 const workLinks = [
   { label: 'TOGT Travel', href: 'https://travel.togttrading.com/en' },
@@ -24,10 +24,10 @@ export default function Footer() {
           <div className="footer__col">
             <p className="footer__heading">Company</p>
             <ul className="footer__links">
-              <li><a href="#about">About</a></li>
-              <li><a href="#services">Services</a></li>
-              <li><a href="#work">Our Work</a></li>
-              <li><a href="#contact">Contact</a></li>
+              <li><a href="/about">About</a></li>
+              <li><a href="/services">Services</a></li>
+              <li><a href="/work">Our Work</a></li>
+              <li><a href="/contact">Contact</a></li>
             </ul>
           </div>
           <div className="footer__col">

@@ -1,4 +1,4 @@
-﻿const steps = [
+const steps = [
   { num: '01', title: 'Discover', desc: 'We listen, learn your goals, and shape a clear plan for what to build.' },
   { num: '02', title: 'Design', desc: 'We craft interfaces that feel natural, beautiful, and built for your users.' },
   { num: '03', title: 'Build', desc: 'We engineer with care, turning designs into fast, reliable products.' },

@@ -1,4 +1,4 @@
-﻿import { useState } from 'react'
+import { useState } from 'react'
 import { trackEvent } from '../lib/analytics'
 
 const SERVICES = [

@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Official Kiyar Tech brand mark.
  * Geometry matches the provided KIYAR TECH logo:
  * - Slate rounded square

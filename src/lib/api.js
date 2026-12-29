@@ -1,4 +1,4 @@
-﻿const BASE = import.meta.env.VITE_API_BASE || '';
+const BASE = import.meta.env.VITE_API_BASE || '';
 
 function getToken() { return localStorage.getItem('kt_admin_token') || ''; }
 export function setToken(t) { if (t) localStorage.setItem('kt_admin_token', t); else localStorage.removeItem('kt_admin_token'); }
@@ -27,4 +27,32 @@ export const api = {
   updateRequest: (id, p) => req('/api/requests/' + encodeURIComponent(id), { method: 'PATCH', body: JSON.stringify(p) }),
   deleteRequest: (id) => req('/api/requests/' + encodeURIComponent(id), { method: 'DELETE' }),
   stats: () => req('/api/stats'),
+
+  // News
+  getArticles: (params = {}) => {
+    const q = new URLSearchParams();
+    Object.entries(params).forEach(([k,v]) => { if (v !== undefined && v !== '' && v !== null) q.set(k, v); });
+    const s = q.toString();
+    return req('/api/articles' + (s ? `?${s}` : ''));
+  },
+  getArticle: (slug) => req('/api/articles/' + encodeURIComponent(slug)),
+  getPublicArticles: (limit=3) => req('/api/public/articles?limit=' + encodeURIComponent(limit)),
+  adminArticles: (params = {}) => {
+    const q = new URLSearchParams();
+    Object.entries(params).forEach(([k,v]) => { if (v !== undefined && v !== '' && v !== null) q.set(k, v); });
+    const s = q.toString();
+    return req('/api/admin/articles' + (s ? `?${s}` : ''));
+  },
+  createArticle: (p) => req('/api/admin/articles', { method: 'POST', body: JSON.stringify(p) }),
+  updateArticle: (id, p) => req('/api/admin/articles/' + encodeURIComponent(id), { method: 'PUT', body: JSON.stringify(p) }),
+  deleteArticle: (id) => req('/api/admin/articles/' + encodeURIComponent(id), { method: 'DELETE' }),
+  bulkArticles: (payload) => req('/api/admin/articles/bulk', { method: 'POST', body: JSON.stringify(payload) }),
+  researchArticle: (topic, includeImage) => req('/api/admin/articles/research', { method: 'POST', body: JSON.stringify({ topic, includeImage }) }),
+  runNewsNow: (includeImage) => req('/api/admin/articles/run-now', { method: 'POST', body: JSON.stringify({ includeImage }) }),
+  regenerateArticle: (id, includeImage) => req('/api/admin/articles/' + encodeURIComponent(id) + '/regenerate', { method: 'POST', body: JSON.stringify({ includeImage }) }),
+  uploadImage: (dataUrl) => req('/api/admin/uploads', { method: 'POST', body: JSON.stringify({ dataUrl }) }),
+  getNewsSettings: () => req('/api/admin/news-settings'),
+  saveNewsSettings: (s) => req('/api/admin/news-settings', { method: 'PUT', body: JSON.stringify(s) }),
+  getArticleRuns: () => req('/api/admin/article-runs'),
+  clearArticleRuns: () => req('/api/admin/article-runs', { method: 'DELETE' }),
 };

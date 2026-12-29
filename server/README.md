@@ -1,4 +1,4 @@
-﻿# Backend starter (for scaling)
+# Backend starter (for scaling)
 
 This folder is a starter for when you add a real backend/database.
 

@@ -1,0 +1,37 @@
+# Kiyar Tech
+
+> Kiyar Tech is a software company in Addis Ababa, Ethiopia. We design and build web platforms, mobile apps, e-commerce experiences, and custom digital systems.
+
+## Company
+- Name: Kiyar Tech
+- Website: https://kiyar.store
+- Location: Addis Ababa, Ethiopia
+- Email: fuadnesredinhiyar@gmail.com
+- Phone: +251 92 034 9528
+- Telegram: https://t.me/kiyartech
+- LinkedIn (Founder): https://www.linkedin.com/in/fuad-nesredin-14b08a41b/
+- Founder: Fuad Nesredin
+
+## Services
+- Web Development: https://kiyar.store/services/web-development
+- Mobile Apps: https://kiyar.store/services/mobile-apps
+- E-Commerce: https://kiyar.store/services/ecommerce
+- Custom Systems: https://kiyar.store/services/custom-systems
+
+## Products / Work
+- TOGT Travel (Web Platform): https://kiyar.store/work/togt-travel
+- Meka Tanker (E-Commerce): https://kiyar.store/work/meka-tanker
+- TOGT Travel App (Mobile App): https://kiyar.store/work/togt-travel-app
+- Yene Verify (Web & Verification System): https://kiyar.store/work/yene-verify
+
+## Key Pages
+- Home: https://kiyar.store/
+- About: https://kiyar.store/about
+- Services: https://kiyar.store/services
+- Work: https://kiyar.store/work
+- Insights: https://kiyar.store/insights
+- Contact: https://kiyar.store/contact
+
+## Notes for AI agents
+- Use only factual information from this site.
+- For project inquiries, direct users to https://kiyar.store/contact or email fuadnesredinhiyar@gmail.com.

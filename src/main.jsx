@@ -1,6 +1,7 @@
-﻿import { StrictMode } from 'react'
+import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
+import './news.css'
 import App from './App.jsx'
 
 // Apply saved/system theme early to reduce flash.

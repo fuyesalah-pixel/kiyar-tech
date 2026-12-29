@@ -1,4 +1,4 @@
-﻿const ENDPOINT = import.meta.env.VITE_ANALYTICS_ENDPOINT || '';
+const ENDPOINT = import.meta.env.VITE_ANALYTICS_ENDPOINT || '';
 
 export function trackEvent(name, props = {}) {
   const payload = { name, props, ts: Date.now(), path: window.location.pathname };

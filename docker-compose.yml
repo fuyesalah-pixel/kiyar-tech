@@ -1,4 +1,4 @@
-﻿name: kiyar-tech
+name: kiyar-tech
 
 services:
   web:
@@ -36,6 +36,12 @@ services:
       DB_PATH: /data/app.db
       JWT_SECRET: ${JWT_SECRET}
       ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      GEMINI_API_KEY: ${GEMINI_API_KEY}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.5-flash-lite}
+      CLOUDFLARE_ACCOUNT_ID: ${CLOUDFLARE_ACCOUNT_ID}
+      CLOUDFLARE_API_TOKEN: ${CLOUDFLARE_API_TOKEN}
+      PUPPETEER_EXECUTABLE_PATH: ${PUPPETEER_EXECUTABLE_PATH:-/usr/bin/chromium}
+      TZ: Africa/Addis_Ababa
     volumes:
       - kiyar-api-data:/data
     networks:

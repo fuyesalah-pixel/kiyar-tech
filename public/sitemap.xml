@@ -1,8 +1,16 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://kiyartech.com/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
+  <url><loc>https://kiyar.store/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://kiyar.store/about</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://kiyar.store/services</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://kiyar.store/services/web-development</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://kiyar.store/services/mobile-apps</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://kiyar.store/services/ecommerce</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://kiyar.store/services/custom-systems</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://kiyar.store/work</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://kiyar.store/work/togt-travel</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://kiyar.store/work/meka-tanker</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://kiyar.store/work/togt-travel-app</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://kiyar.store/work/yene-verify</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://kiyar.store/contact</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>

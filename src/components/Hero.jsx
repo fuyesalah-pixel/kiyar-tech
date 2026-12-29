@@ -1,4 +1,4 @@
-﻿import { BrandMark } from './BrandMark'
+import { BrandMark } from './BrandMark'
 import { useI18n } from '../lib/i18n'
 
 export default function Hero() {
@@ -27,13 +27,13 @@ export default function Hero() {
           <p className="hero__lead reveal">{t('hero.lead')}</p>
 
           <div className="hero__actions reveal">
-            <a className="btn btn--primary" href="#work">
+            <a className="btn btn--primary" href="/work">
               <span>{t('hero.cta1')}</span>
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
               </svg>
             </a>
-            <a className="btn btn--outline" href="#contact">
+            <a className="btn btn--outline" href="/contact">
               <span>{t('hero.cta2')}</span>
             </a>
           </div>

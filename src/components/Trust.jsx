@@ -1,4 +1,4 @@
-﻿const testimonials = [
+const testimonials = [
   {
     quote: "Kiyar Tech turned our travel service into a complete digital platform. The booking flow, packages, and support experience feel smooth and professional.",
     name: 'Travel Services Client',

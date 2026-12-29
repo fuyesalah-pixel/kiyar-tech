@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Minimal contact API example (Express).
  * Install: npm i express cors dotenv
  * Run: node server/index.example.js

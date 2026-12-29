@@ -1,6 +1,7 @@
-﻿import { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { projects as defaultProjects } from '../data/projects'
 import { api } from '../lib/api'
+import Seo from './Seo'
 
 function normalize(p) { return { ...p, caseStudy: p.caseStudy || p.case_study || {} } }
 
@@ -25,20 +26,44 @@ export default function CaseStudy({ projectId }) {
           <p className="section-lead" style={{ marginTop: 16, marginBottom: 24 }}>
             The case study you&apos;re looking for doesn&apos;t exist.
           </p>
-          <a className="btn btn--primary" href="#work"><span>Back to our work</span></a>
+          <a className="btn btn--primary" href="/work"><span>Back to our work</span></a>
         </div>
       </section>
     )
   }
 
   const cs = project.caseStudy || {}
+  const pageUrl = `https://kiyar.store/work/${project.id}`
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'CreativeWork',
+        name: project.name,
+        description: project.description,
+        url: pageUrl,
+        image: project.image ? `https://kiyar.store${project.image}` : undefined,
+        creator: { '@type': 'Organization', name: 'Kiyar Tech', url: 'https://kiyar.store' },
+        about: project.category,
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://kiyar.store/' },
+          { '@type': 'ListItem', position: 2, name: 'Work', item: 'https://kiyar.store/work' },
+          { '@type': 'ListItem', position: 3, name: project.name, item: pageUrl },
+        ],
+      },
+    ],
+  }
 
   return (
     <article className="case">
+      <Seo title={`${project.name} Case Study | Kiyar Tech`} description={project.description} path={`/work/${project.id}`} image={project.image ? `https://kiyar.store${project.image}` : undefined} type="article" jsonLd={jsonLd} />
       <section className="case__hero">
         <div className="container case__hero-inner">
           <div className="case__hero-copy">
-            <a className="case__back" href="#work">
+            <a className="case__back" href="/work">
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
                 <path d="M13 7H1M1 7L5 3M1 7L5 11" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
               </svg>
@@ -59,7 +84,7 @@ export default function CaseStudy({ projectId }) {
                 <span>{project.cta}</span>
                 <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 13L13 1M13 1H3M13 1V11" stroke="currentColor" strokeWidth="1.5"/></svg>
               </a>
-              <a className="btn btn--outline" href="#contact"><span>Build something like this</span></a>
+              <a className="btn btn--outline" href="/contact"><span>Build something like this</span></a>
             </div>
           </div>
           <div className="case__hero-media">

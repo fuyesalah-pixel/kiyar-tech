@@ -1,12 +1,12 @@
-﻿import { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { BrandMark } from './BrandMark'
 import { useI18n } from '../lib/i18n'
 
 const linkKeys = [
-  { key: 'nav.about', href: '#about' },
-  { key: 'nav.services', href: '#services' },
-  { key: 'nav.work', href: '#work' },
-  { key: 'nav.insights', href: '#insights' },
+  { key: 'nav.about', href: '/about' },
+  { key: 'nav.services', href: '/services' },
+  { key: 'nav.work', href: '/work' },
+  { key: 'nav.insights', href: '/insights' },
 ]
 
 function getInitialTheme() {
@@ -64,7 +64,7 @@ export default function Navbar() {
 
       <header className={`nav ${scrolled ? 'nav--scrolled' : ''}`}>
         <div className="container nav__inner">
-          <a className="nav__brand" href="#home" aria-label="Kiyar Tech home" onClick={close}>
+          <a className="nav__brand" href="/" aria-label="Kiyar Tech home" onClick={close}>
             <BrandMark size={42} />
             <span className="nav__brand-name">
               KIYAR <span className="accent">TECH</span>
@@ -77,7 +77,7 @@ export default function Navbar() {
                 {t(l.key)}
               </a>
             ))}
-            <a className="nav__cta" href="#contact" onClick={close}>
+            <a className="nav__cta" href="/contact" onClick={close}>
               <span>{t('nav.cta')}</span>
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
                 <path d="M1 13L13 1M13 1H3M13 1V11" stroke="currentColor" strokeWidth="1.5" />

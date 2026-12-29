@@ -1,0 +1,55 @@
+export const services = [
+  {
+    id: 'web-development',
+    name: 'Web Development',
+    title: 'Web Development in Addis Ababa, Ethiopia',
+    metaDescription: 'Kiyar Tech builds fast, responsive websites and web platforms for businesses in Addis Ababa, Ethiopia. Custom design, development, and launch support.',
+    headline: 'Websites and web platforms built to perform.',
+    intro: 'Kiyar Tech builds fast, responsive, and beautiful websites and web platforms for businesses in Addis Ababa, Ethiopia. We handle design, development, and launch so your business gets a site that looks professional and works reliably.',
+    points: ['Custom design and development', 'Mobile-first, SEO-ready pages', 'Launch support and handover'],
+    faqs: [
+      { q: 'What types of websites does Kiyar Tech build?', a: 'We build business websites, web platforms, landing pages, and custom web systems tailored to your goals and workflow.' },
+      { q: 'Do you build websites for businesses in Ethiopia?', a: 'Yes. Kiyar Tech is based in Addis Ababa, Ethiopia and works with businesses locally and internationally.' },
+      { q: 'Will my website work well on mobile?', a: 'Yes. We design mobile-first so your site works smoothly on phones, tablets, and desktops.' },
+    ],
+  },
+  {
+    id: 'mobile-apps',
+    name: 'Mobile Apps',
+    title: 'Mobile App Development in Addis Ababa, Ethiopia',
+    metaDescription: 'Kiyar Tech designs and develops mobile apps for businesses in Addis Ababa, Ethiopia. Android apps built for real users with clean UX and reliable performance.',
+    headline: 'Mobile apps made for real people.',
+    intro: 'Kiyar Tech designs and develops mobile applications for businesses in Addis Ababa, Ethiopia. We focus on clean user experience, reliable performance, and apps that are ready for real-world use.',
+    points: ['Android app development', 'Clean UX and smooth performance', 'Store-ready delivery'],
+    faqs: [
+      { q: 'Does Kiyar Tech build Android apps?', a: 'Yes. We build Android applications and can help you prepare for Google Play launch.' },
+      { q: 'Can you build an app for my existing business?', a: 'Yes. We can turn your service or workflow into a mobile app that customers can use every day.' },
+    ],
+  },
+  {
+    id: 'ecommerce',
+    name: 'E-Commerce',
+    title: 'E-Commerce Website Development in Ethiopia',
+    metaDescription: 'Kiyar Tech builds e-commerce websites for businesses in Ethiopia. Product catalogs, trusted checkout flows, and online stores designed to convert.',
+    headline: 'Online stores that make buying simple.',
+    intro: 'Kiyar Tech builds e-commerce websites for businesses in Ethiopia. From product presentation to checkout, we create online stores that are clear, trustworthy, and easy for customers to use.',
+    points: ['Product and catalog setup', 'Trusted checkout flow', 'Easy management and growth'],
+    faqs: [
+      { q: 'Can you build an online store for my business in Ethiopia?', a: 'Yes. We build e-commerce websites that help Ethiopian businesses showcase products and sell online.' },
+      { q: 'Will customers be able to use the store on their phones?', a: 'Yes. Every store we build is mobile-friendly and designed for a smooth shopping experience.' },
+    ],
+  },
+  {
+    id: 'custom-systems',
+    name: 'Custom Systems',
+    title: 'Custom Software Systems in Addis Ababa, Ethiopia',
+    metaDescription: 'Kiyar Tech builds custom software systems for businesses in Addis Ababa, Ethiopia. Dashboards, verification platforms, and tools built around your workflow.',
+    headline: 'Custom systems built around your workflow.',
+    intro: 'Kiyar Tech builds custom digital systems for businesses in Addis Ababa, Ethiopia. We design and develop tools like dashboards, verification platforms, and internal systems that solve real operational problems.',
+    points: ['Built around your workflow', 'Secure and scalable architecture', 'Ongoing support options'],
+    faqs: [
+      { q: 'What is a custom system?', a: 'A custom system is software built for your specific business process, such as a verification platform, dashboard, booking system, or internal tool.' },
+      { q: 'Can Kiyar Tech build a system like Yene Verify?', a: 'Yes. We build custom systems tailored to real business needs, including verification and workflow tools.' },
+    ],
+  },
+];

@@ -1,4 +1,4 @@
-﻿export const projects = [
+export const projects = [
   {
     id: 'togt-travel',
     name: 'TOGT Travel',
