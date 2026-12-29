@@ -1226,7 +1226,7 @@ function siteHead({ title, description, canonical, image=`${SITE}/og-image.png`,
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/brand.css" />
+<link rel="stylesheet" href="/brand.css?v=kt2" />
 <script>try{var t=localStorage.getItem('kt-theme');document.documentElement.setAttribute('data-theme',t==='light'||t==='dark'?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))}catch(e){document.documentElement.setAttribute('data-theme','light')}</script>
 ${ld}
 ${extra}
@@ -1280,8 +1280,8 @@ function renderInsightsListPage({ articles, total, page, limit, category, q }) {
   const title = category ? `${category} Tech News | Kiyar Tech Insights` : 'Tech Insights & News | Kiyar Tech';
   const description = 'Technology news and practical insights from Kiyar Tech. Covering AI, software, startups, Africa tech, product launches, and open source.';
   const canonical = `${SITE}/insights${category ? `?category=${encodeURIComponent(category)}` : (q ? `?q=${encodeURIComponent(q)}` : '')}`;
-  const featured = articles[0];
-  const rest = articles.slice(1);
+  const featured = page === 1 && !q && !category ? articles[0] : null;
+  const rest = featured ? articles.slice(1) : articles;
   const totalPages = Math.max(1, Math.ceil(total / limit));
   const jsonLd = {
     '@context':'https://schema.org',
@@ -1297,11 +1297,13 @@ function renderInsightsListPage({ articles, total, page, limit, category, q }) {
     const slug = c === 'All' ? '' : c;
     const active = (slug === '' && !category) || (slug.toLowerCase() === String(category||'').toLowerCase());
     const href = slug ? `/insights?category=${encodeURIComponent(slug)}` : '/insights';
-    return `<a class="news-chip ${active ? 'is-active' : ''}" href="${href}">${esc(c)}</a>`;
+    return `<a class="news-chip ${active ? 'is-active' : ''}" href="${href}" ${active ? 'aria-current="page"' : ''}>${esc(c)}</a>`;
   }).join('');
+  const searchIcon = `<svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.8"/><path d="M13.5 13.5L18 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`;
+  const arrowIcon = `<svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 13L13 1M13 1H3M13 1V11" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
-  const cards = rest.map(a => articleCard(a)).join('');
-  const featuredHtml = featured ? articleCard(featured, true) : '';
+  const cards = rest.map(a => articleCard(a, false, arrowIcon)).join('');
+  const featuredHtml = featured ? articleCard(featured, true, arrowIcon) : '';
 
   return `${siteHead({ title: `${title} | Kiyar Tech`, description, canonical, noindex, jsonLd })}
 <body>
@@ -1310,35 +1312,38 @@ ${siteNav()}
   <p class="section-label"><span>Insights</span></p>
   <h1>Technology news &amp; insights</h1>
   <p class="section-lead">AI, software, startups, Africa tech, product launches, and practical lessons from Kiyar Tech.</p>
+  <div class="news-hero__strip"><span><i class="dot"></i><strong>Original reporting &amp; explainers</strong></span><span>·</span><span>Addis Ababa, Ethiopia</span></div>
 </div></section>
-<main class="section"><div class="container">
+<main class="section news-list-section"><div class="container">
   <div class="news-controls">
     <form class="news-search" method="GET" action="/insights" role="search">
-      <input type="search" name="q" value="${esc(q||'')}" placeholder="Search articles..." aria-label="Search articles" />
+      <div class="news-search__wrap">${searchIcon}<input type="search" name="q" value="${esc(q||'')}" placeholder="Search articles..." aria-label="Search articles" /></div>
       ${category?`<input type="hidden" name="category" value="${esc(category)}" />`:''}
+      ${q?`<a class="btn btn--outline" href="/insights${category?`?category=${encodeURIComponent(category)}`:''}"><span>Clear</span></a>`:''}
       <button class="btn btn--primary" type="submit"><span>Search</span></button>
     </form>
     <div class="news-filters" role="group" aria-label="Filter by category">${catLinks}</div>
   </div>
-  ${!hasArticles ? `<div class="news-empty"><h3>${q || category ? 'No matching articles' : 'No published articles yet'}</h3><p>${q || category ? 'Try another search or category.' : 'New technology articles will appear here when they are published.'}</p></div>` : `${featuredHtml}${rest.length?`<div class="news-grid">${cards}</div>`:''}`}
-  ${totalPages>1?`<div class="news-pagination">${page>1?`<a class="btn btn--outline" href="/insights?page=${page-1}${category?`&category=${encodeURIComponent(category)}`:''}${q?`&q=${encodeURIComponent(q)}`:''}"><span>Previous</span></a>`:''}<span>Page ${page} of ${totalPages}</span>${page<totalPages?`<a class="btn btn--outline" href="/insights?page=${page+1}${category?`&category=${encodeURIComponent(category)}`:''}${q?`&q=${encodeURIComponent(q)}`:''}"><span>Next</span></a>`:''}</div>`:''}
+  ${!hasArticles ? `<div class="news-empty"><div class="news-empty__icon">${searchIcon}</div><h3>${q || category ? 'No matching articles' : 'No published articles yet'}</h3><p>${q || category ? 'Try another search or category.' : 'New technology articles will appear here when they are published.'}</p>${q || category ? `<a class="btn btn--outline" href="/insights"><span>Reset filters</span></a>` : ''}</div>` : `${featuredHtml}${rest.length?`<div class="news-grid">${cards}</div>`:''}`}
+  ${totalPages>1?`<nav class="news-pagination" aria-label="Article pages">${page>1?`<a class="btn btn--outline" href="/insights?page=${page-1}${category?`&category=${encodeURIComponent(category)}`:''}${q?`&q=${encodeURIComponent(q)}`:''}"><span>Previous</span></a>`:''}<span>Page ${page} of ${totalPages}</span>${page<totalPages?`<a class="btn btn--outline" href="/insights?page=${page+1}${category?`&category=${encodeURIComponent(category)}`:''}${q?`&q=${encodeURIComponent(q)}`:''}"><span>Next</span></a>`:''}</nav>`:''}
 </div></main>
 ${siteFooter()}
 </body></html>`;
 }
 
-function articleCard(a, featured=false) {
+function articleCard(a, featured=false, arrowIcon='') {
   const cover = sanitizeImageUrl(a.cover_image);
+  const badge = featured ? `<span class="post-card__badge">Featured story</span>` : '';
   const media = cover
-    ? `<div class="post-card__media"><img src="${esc(cover)}" alt="${esc(a.title)}" loading="lazy" />${featured ? `<span class="post-card__badge">${esc(a.category||'Technology')}</span>` : ''}</div>`
-    : `<div class="post-card__media"><div style="width:100%;height:100%;display:grid;place-items:center;background:radial-gradient(circle at 78% 22%, rgba(255,106,19,.32), transparent 46%),linear-gradient(135deg,#2F3A47,#202A35)">${BRAND_SVG.replace('width="42" height="42"','width="72" height="72"')}</div>${featured ? `<span class="post-card__badge">${esc(a.category||'Technology')}</span>` : ''}</div>`;
+    ? `<div class="post-card__media"><img src="${esc(cover)}" alt="${esc(a.title)}" loading="lazy" />${badge}</div>`
+    : `<div class="post-card__media">${badge}<div style="width:100%;height:100%;display:grid;place-items:center">${BRAND_SVG.replace('width="42" height="42"','width="72" height="72"')}</div></div>`;
   return `<a class="post-card ${featured ? 'post-card--featured' : ''}" href="/insights/${esc(a.slug)}">
     ${media}
     <div class="post-card__body">
       <div class="post-card__meta"><span class="post-card__tag">${esc(a.category||'Technology')}</span><span class="post-card__time">${esc(formatDate(a.published_at||a.created_at))}${a.is_ai?' · AI-assisted':''}</span></div>
       <h3 class="post-card__title">${esc(a.title)}</h3>
-      <p class="post-card__excerpt">${esc(a.excerpt||'')}</p>
-      <div class="post-card__foot"><span>${esc(a.author || 'Fuad Nesredin')}</span><span class="post-card__link">Read article →</span></div>
+      ${a.excerpt?`<p class="post-card__excerpt">${esc(a.excerpt)}</p>`:''}
+      <div class="post-card__foot"><span>${esc(featured ? (a.author || 'Fuad Nesredin') : (a.is_ai ? 'AI-assisted' : (a.author || 'Kiyar Tech')))}</span><span class="post-card__link">${featured ? 'Read story' : 'Read article'} ${arrowIcon}</span></div>
     </div>
   </a>`;
 }
@@ -1381,37 +1386,50 @@ function renderArticlePage(article, related=[]) {
       }
     ]
   };
-  const tags = (article.tags||[]).map(t=>`<span class="news-tag">${esc(t)}</span>`).join(' ');
+  const tags = (article.tags||[]).map(t=>`<span class="news-tag">${esc(t)}</span>`).join('');
   const share = encodeURIComponent(canonical);
   const shareText = encodeURIComponent(article.title);
   const cover = sanitizeImageUrl(article.cover_image);
-  const coverHtml = cover ? `<figure class="news-cover"><img src="${esc(cover)}" alt="${esc(article.title)}" loading="eager" />${article.image_credit ? `<figcaption>Image: ${esc(article.image_credit)}</figcaption>` : ''}</figure>` : '';
-  const relatedHtml = related.length ? `<div style="margin-top:52px"><p class="section-label"><span>More insights</span></p><h2 class="section-title" style="font-size:clamp(1.5rem,3vw,2rem);margin:10px 0 20px">Related articles</h2><div class="news-grid">${related.map(a => articleCard(a)).join('')}</div></div>` : '';
+  const coverHtml = cover ? `<figure class="news-cover"><img src="${esc(cover)}" alt="${esc(article.title)}" loading="eager" decoding="async" />${article.image_credit ? `<figcaption>Image: ${esc(article.image_credit)}</figcaption>` : ''}</figure>` : '';
+  const arrowIcon = `<svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 13L13 1M13 1H3M13 1V11" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const category = article.category || 'Technology';
+  const author = article.author || 'Fuad Nesredin';
+  const callouts = (article.source_url || article.is_ai) ? `<div class="news-callouts">
+    ${article.source_url ? `<div class="news-source"><strong>Source</strong><p style="margin:0">Based on reporting from ${esc(article.source_name || 'source')}: <a href="${esc(article.source_url)}" target="_blank" rel="noopener noreferrer nofollow">${esc(article.source_url)}</a></p></div>` : ''}
+    ${article.is_ai ? `<div class="news-note"><strong>Editorial disclosure</strong>Written with AI assistance. ${article.source_name ? `Source: ${esc(article.source_name)}.` : ''} Reviewed before publishing when required by Kiyar Tech's editorial settings.</div>` : ''}
+  </div>` : '';
+  const relatedHtml = related.length ? `<div class="news-related"><div class="news-related__head"><div><p class="section-label"><span>More insights</span></p><h2>Related articles</h2></div><a class="news-back" href="/insights"><span>All insights</span> ${arrowIcon}</a></div><div class="news-grid">${related.map(a => articleCard(a, false, arrowIcon)).join('')}</div></div>` : '';
   return `${siteHead({ title, description, canonical, image, type:'article', jsonLd })}
 <body>
 ${siteNav()}
 <section class="news-hero"><div class="container">
-  <a class="news-back" href="/insights">← Back to insights</a>
-  <p class="section-label" style="margin-top:20px"><span>${esc(article.category || 'Technology')}</span></p>
+  <nav class="news-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/insights">Insights</a><span class="sep">/</span><span>${esc(category)}</span></nav>
+  <p class="section-label"><span>${esc(category)}</span></p>
   <h1>${esc(article.title)}</h1>
   ${article.excerpt ? `<p class="section-lead">${esc(article.excerpt)}</p>` : ''}
-  <div class="news-meta"><span>${esc(formatDate(article.published_at || article.created_at))}</span><span>•</span><span>${esc(article.author || 'Fuad Nesredin')}</span>${article.is_ai?'<span>•</span><span>AI-assisted</span>':''}</div>
+  <div class="news-byline">
+    <div class="news-byline__avatar" aria-hidden="true">KT</div>
+    <div class="news-byline__text"><span class="news-byline__author">${esc(author)}</span><span class="news-byline__meta">${esc(formatDate(article.published_at || article.created_at))} · Kiyar Tech, Addis Ababa</span></div>
+    ${article.is_ai ? '<span class="news-ai-pill">AI-assisted</span>' : ''}
+  </div>
 </div></section>
 <main class="section news-article-shell"><div class="container news-article-inner">
   ${coverHtml}
   ${videoEmbedHtml(article.video_url)}
   <div class="news-body">${article.content}</div>
   ${tags ? `<div class="news-tags">${tags}</div>` : ''}
-  ${article.source_url ? `<div class="news-source"><strong>Source</strong><p style="margin:8px 0 0">Based on reporting from ${esc(article.source_name || 'source')}: <a href="${esc(article.source_url)}" target="_blank" rel="noopener noreferrer nofollow">${esc(article.source_url)}</a></p></div>` : ''}
-  ${article.is_ai ? `<div class="news-note">Written with AI assistance. ${article.source_name ? `Source: ${esc(article.source_name)}.` : ''} Reviewed before publishing when required by Kiyar Tech's editorial settings.</div>` : ''}
+  ${callouts}
   <div class="news-share">
+    <span class="news-share__label">Share</span>
     <a class="btn btn--primary" href="https://twitter.com/intent/tweet?url=${share}&text=${shareText}" target="_blank" rel="noopener noreferrer"><span>Share on X</span></a>
-    <a class="btn btn--outline" href="https://www.linkedin.com/sharing/share-offsite/?url=${share}" target="_blank" rel="noopener noreferrer"><span>Share on LinkedIn</span></a>
-    <a class="btn btn--outline" href="https://t.me/share/url?url=${share}&text=${shareText}" target="_blank" rel="noopener noreferrer"><span>Share on Telegram</span></a>
+    <a class="btn btn--outline" href="https://www.linkedin.com/sharing/share-offsite/?url=${share}" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span></a>
+    <a class="btn btn--outline" href="https://t.me/share/url?url=${share}&text=${shareText}" target="_blank" rel="noopener noreferrer"><span>Telegram</span></a>
+    <button type="button" class="btn btn--outline" id="kt-copy-link" data-url="${esc(canonical)}"><span>Copy link</span></button>
   </div>
   ${relatedHtml}
 </div></main>
 ${siteFooter()}
+<script>(function(){var b=document.getElementById('kt-copy-link');if(!b)return;b.addEventListener('click',function(){try{navigator.clipboard.writeText(b.getAttribute('data-url'));var s=b.querySelector('span');s.textContent='Link copied';setTimeout(function(){s.textContent='Copy link'},2200)}catch(e){}})})();</script>
 </body></html>`;
 }
 
@@ -1445,7 +1463,7 @@ app.get('/insights/:slug', (req, res) => {
   const row = db.prepare("SELECT * FROM articles WHERE slug=? AND status='published'").get(req.params.slug);
   if (!row) {
     res.status(404).setHeader('Content-Type','text/html; charset=utf-8');
-    return res.send(`<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><title>Article not found | Kiyar Tech</title><meta name="robots" content="noindex, nofollow"/><link rel="canonical" href="${SITE}/insights"/><link rel="stylesheet" href="/brand.css"/></head><body><main class="section news-article-shell"><div class="container news-article-inner"><p class="section-label"><span>404</span></p><h1>Article not found</h1><p class="section-lead">This article may have been moved or is not published.</p><a class="btn btn--outline" href="/insights" style="margin-top:20px"><span>Back to insights</span></a></div></main></body></html>`);
+    return res.send(`<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><title>Article not found | Kiyar Tech</title><meta name="robots" content="noindex, nofollow"/><link rel="canonical" href="${SITE}/insights"/><link rel="stylesheet" href="/brand.css?v=kt2"/></head><body><main class="section news-article-shell"><div class="container news-article-inner"><p class="section-label"><span>404</span></p><h1>Article not found</h1><p class="section-lead">This article may have been moved or is not published.</p><a class="btn btn--outline" href="/insights" style="margin-top:20px"><span>Back to insights</span></a></div></main></body></html>`);
   }
   const article = rowToArticle(row);
   const related = db.prepare("SELECT * FROM articles WHERE status='published' AND id != ? ORDER BY (CASE WHEN category=? THEN 0 ELSE 1 END), datetime(published_at) DESC LIMIT 3").all(article.id, article.category).map(rowToArticle);
